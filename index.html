@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Babe Kofoworola❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ff5f9e, #1a001a);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.container {
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: glow 2s infinite alternate;
+}
+
+#message {
+  font-size: 1.5rem;
+  min-height: 60px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff5f9e;
+  color: white;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+button:hover {
+  background: #ff2f7d;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff5f9e; }
+  to { text-shadow: 0 0 30px #ff9ac8; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,95,158,0.7); }
+  70% { box-shadow: 0 0 0 20px rgba(255,95,158,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,95,158,0); }
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>❤️ My Love Kofoworola❤️</h1>
+  <p id="message"></p>
+  <button onclick="startLove()">Click Me 💕</button>
+</div>
+
+<script>
+const text = [
+  "You are my safest place, my favorite thought, and the reason my heart smiles every day. Loving you feels natural, like breathing. No matter where life takes us, my heart will always choose you today, tomorrow, and forever..💕",
+  "You are not just someone I love ,you are the love I choose every single day ❤️",
+  "Every time I think of you, my heart remembers how lucky I am. You make my world warmer, my smile brighter, and my love deeper than I ever thought possible.❤️",
+  "If love had a face, it would look like you.",
+  "If happiness had a name, it would be yours 💕",
+  "I Will Love You Forever.💕"
+];
+
+let index = 0;
+let charIndex = 0;
+const messageEl = document.getElementById("message");
+
+function typeWriter() {
+  if (charIndex < text[index].length) {
+    messageEl.textContent += text[index].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeWriter, 60);
+  } else {
+    setTimeout(() => {
+      messageEl.textContent = "";
+      charIndex = 0;
+      index = (index + 1) % text.length;
+      typeWriter();
+    }, 1500);
+  }
+}
+
+function startLove() {
+  messageEl.textContent = "";
+  index = 0;
+  charIndex = 0;
+  typeWriter();
+  createHearts();
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+    heart.style.fontSize = 16 + Math.random() * 20 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
